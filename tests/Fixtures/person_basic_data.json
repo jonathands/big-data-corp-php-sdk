@@ -1,0 +1,20 @@
+{
+    "data": [
+        {
+            "cpf": "11144477735",
+            "name": "João da Silva",
+            "birth_date": "1985-03-15",
+            "gender": "M",
+            "mother_name": "Maria da Silva"
+        }
+    ],
+    "meta": {
+        "query_time": 0.123,
+        "data_sources": ["government", "public_records"]
+    },
+    "pagination": {
+        "total": 1,
+        "page": 1,
+        "per_page": 10
+    }
+}

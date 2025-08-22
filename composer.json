@@ -1,0 +1,80 @@
+{
+    "name": "bigdatacorp/php-sdk",
+    "description": "Official PHP SDK for BigData Corp platform - People, companies, and enrichment data APIs",
+    "keywords": ["bigdatacorp", "api", "data-enrichment", "cpf", "cnpj", "brazil", "data-platform"],
+    "license": "MIT",
+    "type": "library",
+    "authors": [
+        {
+            "name": "BigData Corp",
+            "email": "developers@bigdatacorp.com.br",
+            "homepage": "https://bigdatacorp.com.br"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "guzzlehttp/guzzle": "^7.8",
+        "firebase/php-jwt": "^6.8",
+        "psr/log": "^3.0",
+        "psr/cache": "^3.0",
+        "psr/http-message": "^2.0"
+    },
+    "require-dev": {
+        "pestphp/pest": "^2.24",
+        "phpstan/phpstan": "^1.10",
+        "friendsofphp/php-cs-fixer": "^3.40",
+        "phpunit/php-code-coverage": "^10.1",
+        "mockery/mockery": "^1.6",
+        "fakerphp/faker": "^1.23",
+        "symfony/var-dumper": "^6.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "BigDataCorp\\SDK\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "BigDataCorp\\SDK\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "test:unit": "pest tests/Unit",
+        "test:integration": "pest tests/Integration",
+        "test:coverage": "pest --coverage --coverage-html=coverage",
+        "test:coverage-text": "pest --coverage --coverage-text",
+        "lint": "php-cs-fixer fix --dry-run --diff",
+        "lint:fix": "php-cs-fixer fix",
+        "analyze": "phpstan analyse",
+        "analyze:baseline": "phpstan analyse --generate-baseline",
+        "check": ["@lint", "@analyze", "@test"],
+        "check:ci": ["@lint", "@analyze", "@test:coverage-text"]
+    },
+    "scripts-descriptions": {
+        "test": "Run all tests",
+        "test:unit": "Run unit tests only",
+        "test:integration": "Run integration tests only", 
+        "test:coverage": "Run tests with HTML coverage report",
+        "lint": "Check code style (dry run)",
+        "lint:fix": "Fix code style issues",
+        "analyze": "Run static analysis",
+        "check": "Run all quality checks",
+        "check:ci": "Run all quality checks for CI"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "optimize-autoloader": true,
+        "preferred-install": "dist"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "support": {
+        "issues": "https://github.com/bigdatacorp/php-sdk/issues",
+        "source": "https://github.com/bigdatacorp/php-sdk",
+        "docs": "https://docs.bigdatacorp.com.br/sdk/php"
+    }
+}

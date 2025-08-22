@@ -1,0 +1,22 @@
+parameters:
+    level: 8
+    paths:
+        - src
+        - tests
+    ignoreErrors:
+        - '#Call to an undefined method Mockery\\MockInterface::#'
+        - '#Cannot call method .* on Mockery\\MockInterface#'
+        - '#Undefined variable: \$this#'
+        - '#Parameter .* expects .*, Mockery\\MockInterface given#'
+        - message: '#Cannot access property .* on .*\|null#'
+          path: tests/*
+        -
+            identifier: missingType.iterableValue
+        -
+            identifier: missingType.generics
+    excludePaths:
+        - tests/Fixtures/*
+    reportUnmatchedIgnoredErrors: false
+    treatPhpDocTypesAsCertain: false
+    parallel:
+        processTimeout: 300.0
